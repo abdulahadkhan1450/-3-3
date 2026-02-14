@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6e6;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #main-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative; /* Container for buttons */
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 2rem;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            height: 60px; /* Space for buttons */
+            align-items: center;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 10; /* Keep Yes on top */
+        }
+
+        #no-btn {
+            background-color: #6c757d;
+            color: white;
+            position: absolute; /* Needed for jumping */
+            transition: all 0.1s ease; /* Faster jump */
+        }
+
+        #gif-container {
+            display: none;
+        }
+
+        .tenor-gif-embed {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-container">
+        <div id="question-content">
+            <h1>Will you be my valentine? ❤️</h1>
+            <div class="buttons">
+                <button id="yes-btn" onclick="celebrate()">Yes</button>
+                <button id="no-btn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+
+        <div id="gif-container">
+            <h1>Yay! Happy Valentine's Day! 🥰</h1>
+            <div class="tenor-gif-embed" data-postid="2313827382029791821" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+                <a href="https://tenor.com/view/cat-kiss-catkiss-cat-kiss-cat-kissing-gif-2313827382029791821">Cat Kiss GIF</a>
+            </div>
+            <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('no-btn');
+            const yesBtn = document.getElementById('yes-btn');
+            
+            // Get dimensions of the Yes button to avoid it
+            const yesRect = yesBtn.getBoundingClientRect();
+            const padding = 50; // Minimum distance from the Yes button
+
+            let newX, newY;
+            let overlap = true;
+
+            // Keep generating new coordinates until we find a spot that doesn't overlap
+            while (overlap
